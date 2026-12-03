@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="قسمت اول آموزش ASP.NET Core — آشنایی کامل و ساده با مفاهیم پایه، الگوی MVC و پروتکل HTTP">
+<meta name="author" content="مهران غلامی مقدم">
+<title>قسمت 01 — آشنایی با ASP.NET Core و MVC</title>
+<link rel="icon" href="mehran-favicon.ico" sizes="any">
+<link rel="canonical" href="https://mehran00programmer.github.io/ASP.NET-Core-Learning/part-01.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="reading-progress">
+  <div class="reading-progress-bar"></div>
+</div>
+
+<header class="doc-header">
+  <div class="page">
+    <div class="hero-badge">قسمت 01</div>
+    <h1 class="doc-title">آشنایی با <bdi>.NET</bdi>، <bdi>ASP.NET Core</bdi> و <bdi>MVC</bdi></h1>
+    <p class="doc-subtitle">
+      در این قسمت ابتدا می‌فهمیم <bdi>.NET</bdi> چیست و از چه بخش‌هایی
+      ساخته شده. بعد می‌بینیم چطور از نسخه قدیمی به نسخه جدید رسیدیم،
+      <bdi>ASP.NET Core</bdi> چه نقشی در ساخت وب‌سایت دارد و الگوی
+      <bdi>MVC</bdi> چطور به ما کمک می‌کند برنامه‌ای منظم بسازیم. در پایان
+      هم یاد می‌گیریم پروتکل <bdi>HTTP</bdi> چطور درخواست‌ها را بین مرورگر
+      و سرور جابه‌جا می‌کند.
+    </p>
+
+    <div class="author-card">
+      <div class="author-name">مهران غلامی مقدم</div>
+      <a class="author-link" href="https://github.com/Mehran00programmer" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب مهران غلامی مقدم">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        github.com/Mehran00programmer
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <aside class="toc-wrap fade-in">
+    <div class="toc-header">فهرست مطالب این قسمت</div>
+    <ul class="toc-list">
+      <li><a class="toc-link" href="#s1"><span class="num">01</span><span>‎.NET‎ چیست؟</span></a></li>
+      <li><a class="toc-link" href="#s2"><span class="num">02</span><span>‎.NET Framework‎ در برابر ‎.NET Core‎</span></a></li>
+      <li><a class="toc-link" href="#s3"><span class="num">03</span><span>‎ASP.NET Core‎ چیست؟</span></a></li>
+      <li><a class="toc-link" href="#s4"><span class="num">04</span><span>الگوی طراحی ‎MVC‎</span></a></li>
+      <li><a class="toc-link" href="#s5"><span class="num">05</span><span>تکامل ‎ASP.NET‎: از ‎WebForms‎ تا ‎Core‎</span></a></li>
+      <li><a class="toc-link" href="#s6"><span class="num">06</span><span>‎HTTP‎ و ‎HTTPS‎</span></a></li>
+      <li><a class="toc-link" href="#s7"><span class="num">07</span><span>‎HTTP Method‎ و ‎Status Code‎</span></a></li>
+      <li><a class="toc-link" href="#s8"><span class="num">08</span><span>‎HTTP Headers‎</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section class="section fade-in" id="s1">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title"><bdi>.NET</bdi> چیست؟</h2>
+      </div>
+
+      <p>
+        فرض کنید می‌خواهید یک خانه بسازید. برای این کار به یک کارگاه
+        مجهز نیاز دارید که ابزار و مصالح لازم در آن باشد.
+        <bdi>.NET</bdi> همان کارگاه دنیای برنامه‌نویسی است: همه چیزهایی
+        که برای ساختن یک برنامه لازم دارید را یک‌جا در اختیارتان
+        می‌گذارد.
+      </p>
+
+      <p>
+        نکته مهم این است که <bdi>.NET</bdi> یک <strong>زبان
+        برنامه‌نویسی نیست</strong>؛ یک <strong>پلتفرم</strong> است. یعنی
+        بستری که روی آن برنامه می‌نویسید و اجرا می‌کنید. معروف‌ترین
+        زبانی که روی این پلتفرم استفاده می‌شود <code>C#</code> است و در
+        این جزوه هم با همین زبان کار می‌کنیم.
+      </p>
+
+      <h3><bdi>.NET</bdi> از سه بخش ساخته شده</h3>
+      <ul>
+        <li><strong>زبان:</strong> کدهایتان را با <code>C#</code> می‌نویسید.</li>
+        <li><strong>کتابخانه آماده:</strong> مجموعه‌ای از کدهای آماده برای کارهای رایج مثل کار با فایل، تاریخ و شبکه. لازم نیست همه چیز را از صفر بنویسید.</li>
+        <li><strong>محیط اجرا:</strong> برنامه شما را روی کامپیوتر اجرا می‌کند و حافظه را مدیریت می‌کند.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          <bdi>.NET</bdi> یک پلتفرم کامل است: زبان، کدهای آماده و محیط
+          اجرا را با هم دارد. فعلاً همین‌قدر بدانید کافی است.
+        </p>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s2">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title"><bdi>.NET Framework</bdi> در برابر <bdi>.NET Core</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>.NET</bdi> در طول زمان دو نسخه اصلی داشته است. نسخه قدیمی
+        به نام <bdi>.NET Framework</bdi> و نسخه جدید به نام
+        <bdi>.NET Core</bdi>. مثل یک گوشی قدیمی و یک گوشی جدید هستند؛
+        هر دو کار می‌کنند، اما یکی به‌روز است و دیگری دیگر پیشرفت
+        نمی‌کند.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>معیار</th><th><bdi>.NET Framework</bdi></th><th><bdi>.NET Core</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>سال عرضه</td><td>۲۰۰۲</td><td>۲۰۱۶</td></tr>
+            <tr><td>سیستم‌عامل</td><td>فقط ویندوز</td><td>ویندوز، لینوکس، مک</td></tr>
+            <tr><td>متن‌باز</td><td>خیر</td><td>بله</td></tr>
+            <tr><td>وضعیت</td><td>فقط نگهداری</td><td>در حال توسعه</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        مایکروسافت <bdi>.NET Core</bdi> را ساخت چون بیشتر سرورهای دنیا
+        لینوکسی هستند و نسخه قدیمی فقط روی ویندوز کار می‌کرد. از سال
+        ۲۰۲۰ کلمه <code>Core</code> از اسم حذف شد و نسخه‌ها فقط با
+        شماره منتشر می‌شوند: <bdi>.NET 6</bdi>، <bdi>.NET 8</bdi> و
+        ... . پس امروز هر جا نام <bdi>.NET</bdi> را با یک شماره دیدید،
+        یعنی همان نسخه جدید.
+      </p>
+
+      <div class="callout warn">
+        <span class="callout-label">توصیه</span>
+        <p>
+          برای هر پروژه جدید از <bdi>.NET</bdi> جدید (مثلاً
+          <bdi>.NET 8</bdi> یا بالاتر) استفاده کنید.
+          <bdi>.NET Framework</bdi> فقط برای نگهداری پروژه‌های قدیمی
+          است.
+        </p>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title"><bdi>ASP.NET Core</bdi> چیست؟</h2>
+      </div>
+
+      <p>
+        اگر <bdi>.NET</bdi> کارگاه ما باشد، <bdi>ASP.NET Core</bdi>
+        مجموعه ابزارهایی در همان کارگاه است که مخصوص <strong>ساخت
+        وب‌سایت و سرویس‌های اینترنتی</strong> طراحی شده. به چنین
+        مجموعه‌ای <strong>فریم‌ورک</strong> می‌گویند، یعنی یک اسکلت
+        آماده که شما فقط بخش‌های مخصوص برنامه خودتان را به آن اضافه
+        می‌کنید.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="جایگاه ASP.NET Core در پلتفرم دات‌نت">
+          <rect x="60" y="20" width="580" height="260" rx="14" fill="#161b22" stroke="#6e7681" stroke-width="2"/>
+          <text x="82" y="54" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" direction="ltr" text-anchor="start" unicode-bidi="isolate">.NET</text>
+
+          <rect x="120" y="82" width="460" height="170" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+          <text x="142" y="116" fill="#3fb950" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" direction="ltr" text-anchor="start" unicode-bidi="isolate">ASP.NET Core</text>
+
+          <rect x="180" y="146" width="340" height="80" rx="8" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+          <text x="202" y="192" fill="#d29922" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" direction="ltr" text-anchor="start" unicode-bidi="isolate">MVC</text>
+        </svg>
+        <div class="diagram-caption">
+          <bdi>MVC</bdi> داخل <bdi>ASP.NET Core</bdi> و آن هم داخل پلتفرم <bdi>.NET</bdi> قرار دارد
+        </div>
+      </div>
+
+      <h3>چه چیزهایی می‌توان با آن ساخت؟</h3>
+      <ul>
+        <li><strong>وب‌سایت:</strong> صفحه‌هایی که روی سرور ساخته و به مرورگر فرستاده می‌شوند (کاری که در این جزوه یاد می‌گیریم).</li>
+        <li><strong><bdi>API</bdi>:</strong> سرویسی که داده را برای اپلیکیشن موبایل یا برنامه‌های دیگر می‌فرستد.</li>
+      </ul>
+
+      <h3>چرا محبوب است؟</h3>
+      <ul>
+        <li>روی ویندوز، لینوکس و مک اجرا می‌شود.</li>
+        <li>سریع است.</li>
+        <li>رایگان و متن‌باز است.</li>
+      </ul>
+    </section>
+
+    <section class="section fade-in" id="s4">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">الگوی طراحی <bdi>MVC</bdi></h2>
+      </div>
+
+      <p>
+        <bdi>MVC</bdi> روشی برای مرتب نوشتن برنامه است: کد را به سه
+        بخش تقسیم می‌کنیم تا هر بخش یک کار مشخص داشته باشد. بهترین راه
+        فهمیدنش مثال یک رستوران است. آشپز در آشپزخانه غذا را آماده
+        می‌کند، غذا روی میز به مشتری نشان داده می‌شود، و گارسون
+        سفارش مشتری را به آشپزخانه می‌برد و غذا را به میز می‌آورد.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>بخش</th><th>در رستوران</th><th>در برنامه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Model</strong></td><td>آشپزخانه</td><td>داده‌ها و منطق برنامه (مثلاً اطلاعات محصولات)</td></tr>
+            <tr><td><strong>View</strong></td><td>میز غذا</td><td>صفحه‌ای که کاربر می‌بیند</td></tr>
+            <tr><td><strong>Controller</strong></td><td>گارسون</td><td>درخواست را می‌گیرد و بین Model و View هماهنگی می‌کند</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>یک درخواست چطور پیش می‌رود؟</h3>
+      <p>
+        فرض کنید کاربر روی «محصولات» کلیک می‌کند:
+      </p>
+
+      <ol class="flow">
+        <li>
+          <strong>درخواست به Controller می‌رسد</strong>
+          <span>مرورگر درخواست «نمایش محصولات» را می‌فرستد.</span>
+        </li>
+        <li>
+          <strong>Controller از Model داده می‌خواهد</strong>
+          <span>Model لیست محصولات را از دیتابیس می‌گیرد.</span>
+        </li>
+        <li>
+          <strong>Controller داده را به View می‌دهد</strong>
+          <span>View با این داده صفحه <bdi>HTML</bdi> را می‌سازد و برای کاربر می‌فرستد.</span>
+        </li>
+      </ol>
+
+      <div class="callout note">
+        <span class="callout-label">چرا <bdi>MVC</bdi>؟</span>
+        <p>
+          چون هر بخش کار جدایی دارد. اگر بخواهید ظاهر صفحه را عوض کنید،
+          فقط View را تغییر می‌دهید و بقیه برنامه دست‌نخورده می‌ماند.
+        </p>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s5">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 class="section-title">تکامل <bdi>ASP.NET</bdi>: از <bdi>WebForms</bdi> تا <bdi>Core</bdi></h2>
+      </div>
+
+      <p>
+        مایکروسافت برای ساخت وب‌سایت سه نسل مختلف ارائه کرده است. هر
+        نسل مشکلات نسل قبل را برطرف کرد. دانستن این ترتیب کمک می‌کند
+        وقتی اسم‌ها را در اینترنت می‌بینید گیج نشوید.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تکامل ASP.NET">
+          <line x1="70" y1="120" x2="630" y2="120" stroke="#30363d" stroke-width="2"/>
+
+          <circle cx="140" cy="120" r="11" fill="#58a6ff"/>
+          <text x="140" y="80" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">2002</text>
+          <text x="140" y="160" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">WebForms</text>
+          <text x="140" y="182" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="11">قدیمی</text>
+
+          <circle cx="350" cy="120" r="11" fill="#58a6ff"/>
+          <text x="350" y="80" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">2009</text>
+          <text x="350" y="160" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">ASP.NET MVC</text>
+          <text x="350" y="182" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="11">منظم‌تر، فقط ویندوز</text>
+
+          <circle cx="560" cy="120" r="11" fill="#3fb950"/>
+          <text x="560" y="80" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">2016</text>
+          <text x="560" y="160" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">ASP.NET Core</text>
+          <text x="560" y="182" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="11">مدرن، چندسکویی</text>
+        </svg>
+        <div class="diagram-caption">سه نسل <bdi>ASP.NET</bdi></div>
+      </div>
+
+      <ul>
+        <li><strong><bdi>WebForms</bdi> (۲۰۰۲):</strong> وب‌سایت‌سازی را شبیه ساخت برنامه‌های ویندوزی کرده بود، اما کنترل کمی روی کد نهایی می‌داد و تست کردنش سخت بود. امروز منسوخ شده است.</li>
+        <li><strong><bdi>ASP.NET MVC</bdi> (۲۰۰۹):</strong> الگوی <bdi>MVC</bdi> را آورد و کد را منظم و قابل تست کرد، اما فقط روی ویندوز کار می‌کرد.</li>
+        <li><strong><bdi>ASP.NET Core</bdi> (۲۰۱۶):</strong> نسخه جدید و استاندارد امروز است؛ سریع، متن‌باز و چندسکویی.</li>
+      </ul>
+
+      <div class="callout key">
+        <span class="callout-label">جمع‌بندی</span>
+        <p>
+          در این جزوه فقط با <bdi>ASP.NET Core</bdi> کار می‌کنیم. دو نسل
+          دیگر را فقط برای آشنایی با اسم‌ها دانستید.
+        </p>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s6">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2 class="section-title"><bdi>HTTP</bdi> و <bdi>HTTPS</bdi></h2>
+      </div>
+
+      <p>
+        وقتی در مرورگر آدرس <code>google.com</code> را وارد می‌کنید و
+        Enter را می‌زنید، در همان لحظه پشت صحنه اتفاقاتی می‌افتد که شما
+        نمی‌بینید. مرورگر یک <strong>درخواست</strong> می‌سازد که می‌گوید
+        «سلام سرور، لطفاً صفحه اصلی را برای من بفرست.» این پیام از طریق
+        اینترنت به یکی از سرورهای گوگل می‌رسد، سرور آن را پردازش می‌کند
+        و یک <strong>پاسخ</strong> برمی‌گرداند. مرورگر پاسخ را دریافت،
+        تفسیر و به صفحه‌ای زیبا تبدیل می‌کند.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="چرخه درخواست و پاسخ HTTP">
+          <defs>
+            <marker id="mk-req" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#58a6ff"/>
+            </marker>
+            <marker id="mk-res" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#3fb950"/>
+            </marker>
+          </defs>
+
+          <rect x="50" y="80" width="210" height="120" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+          <text x="155" y="128" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="17" font-weight="600">Browser</text>
+          <text x="155" y="158" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="13">مرورگر (کاربر)</text>
+
+          <rect x="440" y="80" width="210" height="120" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+          <text x="545" y="128" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="17" font-weight="600">Server</text>
+          <text x="545" y="158" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="13">سرور سایت</text>
+
+          <line x1="265" y1="118" x2="435" y2="118" stroke="#58a6ff" stroke-width="2.5" marker-end="url(#mk-req)"/>
+          <text x="350" y="108" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="600">۱. درخواست (Request)</text>
+          <text x="350" y="140" text-anchor="middle" fill="#6e7681" font-family="JetBrains Mono, monospace" font-size="10" direction="ltr" unicode-bidi="isolate">GET /index.html</text>
+
+          <line x1="435" y1="168" x2="265" y2="168" stroke="#3fb950" stroke-width="2.5" marker-end="url(#mk-res)"/>
+          <text x="350" y="192" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="600">۲. پاسخ (Response)</text>
+          <text x="350" y="215" text-anchor="middle" fill="#6e7681" font-family="JetBrains Mono, monospace" font-size="10" direction="ltr" unicode-bidi="isolate">200 OK + HTML</text>
+
+          <text x="350" y="258" text-anchor="middle" fill="#8b949e" font-family="Vazirmatn, sans-serif" font-size="12">همه‌ی این رفت‌وبرگشت‌ها با قوانین <tspan direction="ltr" unicode-bidi="isolate">HTTP</tspan> انجام می‌شود</text>
+        </svg>
+        <div class="diagram-caption">مرورگر درخواست می‌فرستد، سرور پاسخ می‌دهد — همه طبق قوانین <bdi>HTTP</bdi></div>
+      </div>
+
+      <p>
+        تمام این رفت و برگشت‌ها تحت قوانینی به نام <bdi>HTTP</bdi> انجام
+        می‌شود. <bdi>HTTP</bdi> مخفف <bdi>Hypertext Transfer Protocol</bdi>
+        است که کلمه به کلمه یعنی «پروتکل انتقال ابرمتن».
+        <strong>پروتکل</strong> یعنی مجموعه‌ای از قوانین توافق‌شده،
+        <strong>انتقال</strong> یعنی جابه‌جا کردن داده، و
+        <strong>ابرمتن</strong> یعنی متن‌هایی که می‌توانند لینک و تصویر
+        داشته باشند مثل صفحات وب. پس <bdi>HTTP</bdi> یعنی «قوانین
+        جابه‌جا کردن صفحات وب» و زبان مشترکی است که مرورگر و سرور با آن
+        با هم حرف می‌زنند.
+      </p>
+
+      <h3>یک ویژگی مهم: بدون حالت</h3>
+      <p>
+        <bdi>HTTP</bdi> یک ویژگی عجیب دارد: <strong>سرور هیچ چیز را به
+        خاطر نمی‌سپارد</strong>. به این می‌گویند <strong>بدون حالت</strong>
+        (<bdi>Stateless</bdi>). یعنی هر درخواستی که می‌فرستید، برای سرور
+        یک درخواست کاملاً تازه است و او نمی‌داند قبلاً چه درخواستی از
+        شما داشته.
+      </p>
+
+      <p>
+        یک مثال واقعی ببینیم. فرض کنید وارد سایت یک فروشگاه می‌شوید:
+      </p>
+
+      <ol class="flow">
+        <li>
+          <strong>درخواست اول: ورود</strong>
+          <span>نام کاربری و رمز را می‌فرستید و سرور می‌گوید «وارد شدی».</span>
+        </li>
+        <li>
+          <strong>درخواست دوم: دیدن پروفایل</strong>
+          <span>روی «پروفایل من» کلیک می‌کنید. سرور درخواست اول را فراموش کرده و شما را نمی‌شناسد!</span>
+        </li>
+      </ol>
+
+      <p>
+        مثل این است که با کارمندی کار داشته باشید که بعد از هر جمله‌ای
+        که می‌گویید، حافظه‌اش پاک می‌شود. اگر هر بار کارتتان را نشانش
+        ندهید، نمی‌داند شما کی هستید.
+      </p>
+
+      <h3>پس سایت‌ها چطور شما را می‌شناسند؟</h3>
+      <p>
+        راه‌حل همان «نشان دادن کارت» است. بعد از ورود، سرور یک کد
+        کوچک به مرورگر می‌دهد (مثل شماره بلیت). از آن به بعد مرورگر
+        <strong>این کد را خودش همراه هر درخواست می‌فرستد</strong> و سرور
+        با دیدنش می‌فهمد شما همان کسی هستید که وارد شده. به این کد
+        کوچک <bdi>Cookie</bdi> می‌گویند و در قسمت‌های بعدی با
+        <bdi>Session</bdi> بیشتر درباره‌اش حرف می‌زنیم.
+      </p>
+
+      <div class="callout note">
+        <span class="callout-label">چرا این‌طور طراحی شده؟</span>
+        <p>
+          چون ساده و سریع است. سرور لازم نیست اطلاعات میلیون‌ها کاربر را
+          همیشه در حافظه نگه دارد؛ هر درخواست را جدا جواب می‌دهد و
+          می‌رود سراغ بعدی.
+        </p>
+      </div>
+
+      <h3><bdi>HTTPS</bdi> چیست؟</h3>
+      <p>
+        حالا فرض کنید می‌خواهید در یک سایت خرید کنید و شماره کارت
+        بانکی‌تان را وارد کنید. اگر اطلاعات بدون رمزنگاری منتقل شود، هر
+        کسی که در مسیر ارتباط باشد می‌تواند آن را ببیند. اینجاست که
+        <bdi>HTTPS</bdi> وارد می‌شود. <bdi>HTTPS</bdi> نسخه
+        <strong>امن</strong> <bdi>HTTP</bdi> است که در آن تمام اطلاعات
+        بین مرورگر و سرور <strong>رمزنگاری</strong> می‌شود.
+      </p>
+
+      <p>
+        برای درک بهتر، این مثال را در نظر بگیرید: <bdi>HTTP</bdi> مثل
+        این است که یک نامه باز بفرستید — هر کسی در مسیر می‌تواند آن را
+        بخواند. <bdi>HTTPS</bdi> مثل این است که نامه را در پاکت دربسته
+        بگذارید — تنها گیرنده می‌تواند آن را باز کند.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ویژگی</th><th><bdi>HTTP</bdi></th><th><bdi>HTTPS</bdi></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>رمزنگاری</td><td>ندارد</td><td>دارد</td></tr>
+            <tr><td>پورت پیش‌فرض</td><td>۸۰</td><td>۴۴۳</td></tr>
+            <tr><td>گواهی SSL</td><td>نیاز ندارد</td><td>نیاز دارد</td></tr>
+            <tr><td>نماد در مرورگر</td><td>هشدار «ناامن»</td><td>قفل سبز</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <span class="callout-label">توصیه</span>
+        <p>
+          امروزه برای همه سایت‌ها <bdi>HTTPS</bdi> ضروری است و حتی
+          مرورگرها سایت‌های <bdi>HTTP</bdi> را «ناامن» علامت می‌زنند.
+          برای دریافت گواهی رایگان می‌توانید از <bdi>Let's Encrypt</bdi>
+          استفاده کنید.
+        </p>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s7">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <h2 class="section-title"><bdi>HTTP Method</bdi> و <bdi>Status Code</bdi></h2>
+      </div>
+
+      <h3>متد <bdi>HTTP</bdi> — نوع درخواست</h3>
+      <p>
+        هر درخواستی که به سرور می‌رود باید مشخص کند چه کاری می‌خواهد
+        انجام دهد. این «نوع کار» را <bdi>HTTP Method</bdi> می‌گویند.
+        وقتی می‌خواهید لیست محصولات را ببینید این یک
+        <code>GET</code> است، وقتی می‌خواهید ثبت‌نام کنید این یک
+        <code>POST</code> است، وقتی چیزی را ویرایش می‌کنید
+        <code>PUT</code> یا <code>PATCH</code> است، و وقتی حذف می‌کنید
+        <code>DELETE</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>متد</th><th>معنی</th><th>مثال روزمره</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GET</code></td><td>دریافت داده</td><td>دیدن لیست محصولات</td></tr>
+            <tr><td><code>POST</code></td><td>ایجاد داده جدید</td><td>ثبت‌نام، ثبت سفارش</td></tr>
+            <tr><td><code>PUT</code></td><td>به‌روزرسانی کامل</td><td>ویرایش پروفایل</td></tr>
+            <tr><td><code>PATCH</code></td><td>به‌روزرسانی جزئی</td><td>فقط تغییر عکس پروفایل</td></tr>
+            <tr><td><code>DELETE</code></td><td>حذف</td><td>حذف یک محصول</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Status Code — وضعیت پاسخ</h3>
+      <p>
+        سرور بعد از هر درخواست یک عدد سه‌رقمی به نام
+        <bdi>Status Code</bdi> می‌فرستد که نتیجه را مشخص می‌کند. این
+        عدد در پنج دسته کلی قرار می‌گیرد. رقم اول دسته را نشان می‌دهد:
+        <code>2xx</code> یعنی موفقیت، <code>3xx</code> یعنی ریدایرکت،
+        <code>4xx</code> یعنی خطای کاربر و <code>5xx</code> یعنی خطای
+        سرور. دسته <code>1xx</code> هم اطلاعاتی است و کمتر دیده
+        می‌شود.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دسته‌بندی Status Code">
+          <rect x="30" y="40" width="120" height="90" rx="8" fill="rgba(88,166,255,0.12)" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="90" y="78" text-anchor="middle" fill="#58a6ff" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">1xx</text>
+          <text x="90" y="106" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">اطلاعاتی</text>
+
+          <rect x="160" y="40" width="120" height="90" rx="8" fill="rgba(63,185,80,0.12)" stroke="#3fb950" stroke-width="1.5"/>
+          <text x="220" y="78" text-anchor="middle" fill="#3fb950" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">2xx</text>
+          <text x="220" y="106" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">موفقیت</text>
+
+          <rect x="290" y="40" width="120" height="90" rx="8" fill="rgba(210,153,34,0.12)" stroke="#d29922" stroke-width="1.5"/>
+          <text x="350" y="78" text-anchor="middle" fill="#d29922" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">3xx</text>
+          <text x="350" y="106" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">ریدایرکت</text>
+
+          <rect x="420" y="40" width="120" height="90" rx="8" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-width="1.5"/>
+          <text x="480" y="78" text-anchor="middle" fill="#f85149" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">4xx</text>
+          <text x="480" y="106" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">خطای کاربر</text>
+
+          <rect x="550" y="40" width="120" height="90" rx="8" fill="rgba(139,148,158,0.12)" stroke="#8b949e" stroke-width="1.5"/>
+          <text x="610" y="78" text-anchor="middle" fill="#8b949e" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">5xx</text>
+          <text x="610" y="106" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="12">خطای سرور</text>
+
+          <text x="350" y="155" text-anchor="middle" fill="#6e7681" font-family="Vazirmatn, sans-serif" font-size="11">هرچه عدد اول بزرگ‌تر، مشکل جدی‌تر</text>
+        </svg>
+        <div class="diagram-caption">پنج دسته Status Code — از «همه‌چیز خوب است» تا «سرور خراب است»</div>
+      </div>
+
+      <p>
+        کدهای <code>2xx</code> یعنی درخواست شما موفق بوده. مهم‌ترینشان
+        <code>200 OK</code> است که یعنی صفحه با موفقیت بارگذاری شد، و
+        <code>201 Created</code> که یعنی یک منبع جدید ساخته شد (مثلاً
+        بعد از ثبت‌نام موفق). کدهای <code>3xx</code> یعنی منبع مورد
+        نظر جابه‌جا شده؛ <code>301</code> یعنی انتقال دائمی و
+        <code>302</code> یعنی انتقال موقت.
+      </p>
+
+      <p>
+        کدهای <code>4xx</code> یعنی درخواست مشکل دارد.
+        <code>400</code> یعنی داده نامعتبر است، <code>401</code> یعنی
+        نیاز به ورود دارید، <code>403</code> یعنی وارد شده‌اید اما
+        دسترسی ندارید، و <code>404</code> معروف یعنی صفحه پیدا نشد.
+        کدهای <code>5xx</code> هم یعنی سرور مشکل دارد؛
+        <code>500</code> یعنی خطای داخلی، <code>502</code> یعنی پاسخ
+        نامعتبر از سرور واسط، و <code>503</code> یعنی سرویس موقتاً در
+        دسترس نیست.
+      </p>
+
+      <h3>تفاوت <code>GET</code> و <code>POST</code></h3>
+      <p>
+        این دو متد را زیاد با هم اشتباه می‌گیرند. تفاوت اصلی در محل
+        قرارگیری داده است: در <code>GET</code> داده در آدرس URL می‌رود،
+        در <code>POST</code> در بدنه درخواست. به همین دلیل
+        <code>GET</code> محدودیت حجم دارد اما <code>POST</code> ندارد.
+        همچنین <code>GET</code> قابل کش شدن است و در تاریخچه مرورگر
+        ذخیره می‌شود، در حالی که <code>POST</code> این‌طور نیست.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ویژگی</th><th><code>GET</code></th><th><code>POST</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>محل داده</td><td>در آدرس URL</td><td>در بدنه درخواست</td></tr>
+            <tr><td>محدودیت حجم</td><td>دارد</td><td>ندارد</td></tr>
+            <tr><td>قابل کش شدن</td><td>بله</td><td>خیر</td></tr>
+            <tr><td>کاربرد اصلی</td><td>دریافت داده</td><td>ارسال داده</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section fade-in" id="s8">
+      <div class="section-head">
+        <span class="section-num">08</span>
+        <h2 class="section-title"><bdi>HTTP Headers</bdi></h2>
+      </div>
+
+      <p>
+        وقتی بسته پستی می‌فرستید، روی آن می‌نویسید: نام گیرنده، آدرس، وزن،
+        محتویات. این اطلاعات اضافی به پست کمک می‌کند بسته را درست به
+        مقصد برساند. در دنیای <bdi>HTTP</bdi> هم دقیقاً همین‌طور است:
+        همراه درخواست یا پاسخ، اطلاعات اضافی به‌صورت جفت‌های
+        <code>نام: مقدار</code> ضمیمه می‌شود که به آن
+        <bdi>HTTP Header</bdi> می‌گویند. این هدرها به سرور و مرورگر کمک
+        می‌کنند بفهمند با چه نوع درخواستی سر و کار دارند.
+      </p>
+
+      <h3>ساختار یک درخواست</h3>
+      <p>
+        هر درخواست <bdi>HTTP</bdi> از سه بخش ساخته شده. بخش اول
+        <strong>خط درخواست</strong> است که شامل متد (مثل
+        <code>GET</code>)، مسیر (مثل <code>/products</code>) و نسخه
+        پروتکل (مثل <code>HTTP/1.1</code>) می‌شود. بخش دوم
+        <strong>هدرها</strong> هستند که اطلاعات بیشتری درباره درخواست
+        می‌دهند. بخش سوم هم <strong>بدنه</strong> است که داده‌های ارسالی
+        را در خود دارد و معمولاً فقط در درخواست‌های <code>POST</code> و
+        <code>PUT</code> وجود دارد.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساختار درخواست HTTP">
+          <text x="350" y="26" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">درخواست <tspan direction="ltr" unicode-bidi="isolate">HTTP</tspan> از سه بخش ساخته شده</text>
+
+          <text x="350" y="64" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">خط درخواست</text>
+          <rect x="60" y="74" width="580" height="46" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="350" y="102" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" direction="ltr" unicode-bidi="isolate">GET /products HTTP/1.1</text>
+
+          <text x="350" y="154" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">هدرها</text>
+          <rect x="60" y="164" width="580" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+          <text x="350" y="192" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" direction="ltr" unicode-bidi="isolate">Host · User-Agent · Accept · Cookie ...</text>
+
+          <text x="350" y="244" text-anchor="middle" fill="#d29922" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">بدنه (اختیاری)</text>
+          <rect x="60" y="254" width="580" height="46" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+          <text x="350" y="282" text-anchor="middle" fill="#6e7681" font-family="Vazirmatn, sans-serif" font-size="13">داده‌های ارسالی (فقط در <tspan direction="ltr" unicode-bidi="isolate">POST</tspan> و <tspan direction="ltr" unicode-bidi="isolate">PUT</tspan>)</text>
+        </svg>
+        <div class="diagram-caption">خط درخواست، هدرها، بدنه — سه بخش اصلی هر درخواست <bdi>HTTP</bdi></div>
+      </div>
+
+      <h3>ساختار یک پاسخ</h3>
+      <p>
+        پاسخ <bdi>HTTP</bdi> هم ساختار مشابهی دارد، با این تفاوت که بخش
+        اول <strong>خط وضعیت</strong> نام دارد و شامل نسخه پروتکل، کد
+        وضعیت و پیام وضعیت است (مثل <code>HTTP/1.1 200 OK</code>).
+        بخش دوم هدرهای پاسخ هستند و بخش سوم بدنه‌ای است که محتوای واقعی
+        مثل <code>HTML</code> یا <code>JSON</code> را در خود دارد.
+      </p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ساختار پاسخ HTTP">
+          <text x="350" y="26" text-anchor="middle" fill="#e6edf3" font-family="Vazirmatn, sans-serif" font-size="14" font-weight="700">پاسخ <tspan direction="ltr" unicode-bidi="isolate">HTTP</tspan> هم سه بخش دارد</text>
+
+          <text x="350" y="64" text-anchor="middle" fill="#58a6ff" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">خط وضعیت</text>
+          <rect x="60" y="74" width="580" height="46" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="350" y="102" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" direction="ltr" unicode-bidi="isolate">HTTP/1.1 200 OK</text>
+
+          <text x="350" y="154" text-anchor="middle" fill="#3fb950" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">هدرها</text>
+          <rect x="60" y="164" width="580" height="46" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+          <text x="350" y="192" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono, monospace" font-size="13" direction="ltr" unicode-bidi="isolate">Content-Type · Content-Length · Date ...</text>
+
+          <text x="350" y="244" text-anchor="middle" fill="#d29922" font-family="Vazirmatn, sans-serif" font-size="12.5" font-weight="700">بدنه</text>
+          <rect x="60" y="254" width="580" height="46" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+          <text x="350" y="282" text-anchor="middle" fill="#6e7681" font-family="Vazirmatn, sans-serif" font-size="13">محتوای واقعی (<tspan direction="ltr" unicode-bidi="isolate">HTML</tspan>، <tspan direction="ltr" unicode-bidi="isolate">JSON</tspan>، تصویر ...)</text>
+        </svg>
+        <div class="diagram-caption">خط وضعیت، هدرها، بدنه — سه بخش اصلی هر پاسخ <bdi>HTTP</bdi></div>
+      </div>
+
+      <h3>مهم‌ترین هدرهای درخواست</h3>
+      <p>
+        هدرهای درخواست توسط مرورگر فرستاده می‌شوند. <code>Host</code>
+        دامنه و پورت سرور مقصد را می‌گوید. <code>User-Agent</code>
+        اطلاعات مرورگر و سیستم‌عامل کاربر را می‌دهد.
+        <code>Accept</code> می‌گوید چه نوع داده‌ای را می‌شود
+        دریافت کرد. <code>Accept-Language</code> زبان مورد نظر کاربر
+        است. <code>Cookie</code> کوکی‌های ذخیره‌شده را می‌فرستد و
+        <code>Authorization</code> اطلاعات احراز هویت را در خود دارد.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>هدر</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Host</code></td><td>دامنه و پورت سرور مقصد</td></tr>
+            <tr><td><code>User-Agent</code></td><td>اطلاعات مرورگر و سیستم‌عامل کاربر</td></tr>
+            <tr><td><code>Accept</code></td><td>نوع داده‌ای که کلاینت می‌تواند دریافت کند</td></tr>
+            <tr><td><code>Accept-Language</code></td><td>زبان‌های مورد قبول کاربر</td></tr>
+            <tr><td><code>Cookie</code></td><td>کوکی‌های ذخیره‌شده</td></tr>
+            <tr><td><code>Authorization</code></td><td>اطلاعات احراز هویت</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>مهم‌ترین هدرهای پاسخ</h3>
+      <p>
+        هدرهای پاسخ از طرف سرور می‌آیند. <code>Content-Type</code>
+        نوع محتوای پاسخ را می‌گوید (مثلاً <code>text/html</code>).
+        <code>Content-Length</code> حجم بدنه پاسخ را به بایت مشخص
+        می‌کند. <code>Set-Cookie</code> کوکی جدیدی را از سرور به مرورگر
+        می‌فرستد. <code>Cache-Control</code> تنظیمات کش را تعیین
+        می‌کند. <code>Location</code> در ریدایرکت‌ها آدرس جدید را
+        نگه می‌دارد و <code>Date</code> تاریخ و ساعت ارسال پاسخ را
+        می‌دهد.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>هدر</th><th>کاربرد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Content-Type</code></td><td>نوع محتوای پاسخ</td></tr>
+            <tr><td><code>Content-Length</code></td><td>حجم بدنه پاسخ</td></tr>
+            <tr><td><code>Set-Cookie</code></td><td>ارسال کوکی از سرور به مرورگر</td></tr>
+            <tr><td><code>Cache-Control</code></td><td>تنظیمات کش</td></tr>
+            <tr><td><code>Location</code></td><td>آدرس جدید در ریدایرکت‌ها</td></tr>
+            <tr><td><code>Date</code></td><td>تاریخ و ساعت ارسال پاسخ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="part-nav">
+      <span class="part-nav-btn disabled">
+        <span class="arrow">&#8594;</span>
+        قسمت قبلی
+      </span>
+      <a class="part-nav-btn home" href="index.html">
+        فهرست مطالب
+      </a>
+      <a class="part-nav-btn" href="part-02.html">
+        قسمت بعدی
+        <span class="arrow">&#8592;</span>
+      </a>
+    </nav>
+
+  </main>
+</div>
+
+<footer class="doc-footer">
+  <div class="footer-name">مهران غلامی مقدم</div>
+  <a class="author-link" href="https://github.com/Mehran00programmer" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب مهران غلامی مقدم">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    github.com/Mehran00programmer
+  </a>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="بازگشت به بالا">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 13V3"/>
+    <polyline points="3 8 8 3 13 8"/>
+  </svg>
+</button>
+
+<button class="theme-toggle" type="button" aria-label="تغییر تم">
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 9.5A6 6 0 0 1 6.5 2 6 6 0 1 0 14 9.5z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="3"/>
+    <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5L13 13M13 3l-1.5 1.5M4.5 11.5L3 13"/>
+  </svg>
+</button>
+
+<script src="assets/app.js"></script>
+
+</body>
+</html>
